@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="TableBook logo">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#A78BFA"/>
+      <stop offset="1" stop-color="#7C3AED"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#g)"/>
+  <!-- table top -->
+  <ellipse cx="32" cy="28" rx="17" ry="6.5" fill="#fff"/>
+  <!-- table legs -->
+  <path d="M32 34v14M22 33l-4 15M42 33l4 15" stroke="#fff" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+  <!-- chairs -->
+  <circle cx="10" cy="26" r="3" fill="#EDE7FF"/>
+  <circle cx="54" cy="26" r="3" fill="#EDE7FF"/>
+</svg>

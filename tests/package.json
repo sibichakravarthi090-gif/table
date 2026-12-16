@@ -1,0 +1,14 @@
+{
+  "name": "tablebook-tests",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Automated browser tests for TableBook (optional)",
+  "scripts": {
+    "test": "node functional.js && node mobile.js",
+    "test:functional": "node functional.js",
+    "test:mobile": "node mobile.js"
+  },
+  "dependencies": {
+    "playwright-core": "^1.66.0"
+  }
+}

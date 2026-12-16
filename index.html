@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TableBook – Restaurant Table Booking System</title>
+  <meta name="description" content="TableBook is a frontend restaurant table booking and management dashboard built with HTML, CSS and JavaScript.">
+  <meta name="theme-color" content="#8B5CF6">
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    /* Apply the saved theme before the page paints, so dark mode does not flash. */
+    try {
+      var savedTheme = JSON.parse(localStorage.getItem('tablebook.v1.theme') || 'null');
+      if (savedTheme === 'dark' || savedTheme === 'light') {
+        document.documentElement.setAttribute('data-theme', savedTheme);
+      }
+    } catch (e) { /* storage not available – keep the default light theme */ }
+  </script>
+</head>
+<body>
+
+  <noscript>
+    <div class="noscript">TableBook needs JavaScript to run. Please enable JavaScript in your browser.</div>
+  </noscript>
+
+  <!-- ====================== LOGIN / REGISTER ====================== -->
+  <div id="authScreen" class="auth" hidden>
+    <section class="auth-hero" aria-hidden="false">
+      <div class="auth-brand">
+        <img src="assets/images/logo.svg" alt="" width="44" height="44">
+        <span>TableBook</span>
+      </div>
+      <h2>Run your dining room with confidence.</h2>
+      <p class="auth-lead">Bookings, floor plan, customers, availability and reports – all in one clean dashboard.</p>
+      <ul class="auth-points">
+        <li><span data-icon="check" data-size="16"></span> Live availability with double-booking protection</li>
+        <li><span data-icon="check" data-size="16"></span> Interactive restaurant floor plan</li>
+        <li><span data-icon="check" data-size="16"></span> Booking calendar, waitlist and reminders</li>
+        <li><span data-icon="check" data-size="16"></span> Reports you can export to CSV</li>
+      </ul>
+      <p class="auth-foot">Frontend demo &middot; your data is stored only in this browser</p>
+    </section>
+
+    <section class="auth-panel">
+      <div class="auth-card">
+        <div class="auth-card-top">
+          <div class="auth-brand auth-brand-sm">
+            <img src="assets/images/logo.svg" alt="" width="34" height="34">
+            <span>TableBook</span>
+          </div>
+          <button type="button" class="btn-icon" data-action="theme-toggle" data-theme-btn aria-label="Toggle dark mode"></button>
+        </div>
+
+        <div class="auth-tabs" role="tablist">
+          <button type="button" role="tab" class="active" aria-selected="true" data-action="auth-tab" data-tab="login">Sign in</button>
+          <button type="button" role="tab" aria-selected="false" data-action="auth-tab" data-tab="register">Create account</button>
+        </div>
+
+        <!-- Sign in -->
+        <form id="loginForm" class="auth-form" novalidate autocomplete="on">
+          <h3>Welcome back</h3>
+          <p class="muted">Sign in to manage today's reservations.</p>
+          <div class="form-alert" id="loginAlert" role="alert" hidden></div>
+          <div class="field">
+            <label for="loginUser">Username</label>
+            <input class="input" id="loginUser" name="username" type="text" autocomplete="username" placeholder="e.g. admin">
+          </div>
+          <div class="field">
+            <label for="loginPass">Password</label>
+            <div class="input-group">
+              <input class="input" id="loginPass" name="password" type="password" autocomplete="current-password" placeholder="Your password">
+              <button type="button" class="input-addon" data-action="toggle-pw" data-target="loginPass" aria-label="Show or hide password"></button>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Sign in</button>
+
+          <div class="demo-box">
+            <div class="demo-title"><span data-icon="info" data-size="16"></span> Demo accounts <small>(click "Use" to fill the form)</small></div>
+            <div class="demo-row">
+              <span class="badge s-confirmed">Admin</span><code>admin</code><code>admin123</code>
+              <button type="button" class="btn btn-ghost btn-sm" data-action="demo-fill" data-user="admin" data-pass="admin123">Use</button>
+            </div>
+            <div class="demo-row">
+              <span class="badge s-completed">Manager</span><code>manager</code><code>manager123</code>
+              <button type="button" class="btn btn-ghost btn-sm" data-action="demo-fill" data-user="manager" data-pass="manager123">Use</button>
+            </div>
+            <div class="demo-row">
+              <span class="badge s-seated">Staff</span><code>staff</code><code>staff123</code>
+              <button type="button" class="btn btn-ghost btn-sm" data-action="demo-fill" data-user="staff" data-pass="staff123">Use</button>
+            </div>
+          </div>
+        </form>
+
+        <!-- Register -->
+        <form id="registerForm" class="auth-form" novalidate hidden autocomplete="off">
+          <h3>Create an account</h3>
+          <p class="muted">Registration is simulated and saved only in this browser.</p>
+          <div class="form-alert" id="registerAlert" role="alert" hidden></div>
+          <div class="field">
+            <label for="regName">Full name <span class="req">*</span></label>
+            <input class="input" id="regName" name="name" type="text" autocomplete="name">
+            <div class="field-error" data-error-for="name"></div>
+          </div>
+          <div class="field">
+            <label for="regUser">Username <span class="req">*</span></label>
+            <input class="input" id="regUser" name="username" type="text" autocomplete="off" placeholder="letters, numbers, . _ -">
+            <div class="field-error" data-error-for="username"></div>
+          </div>
+          <div class="field">
+            <label for="regEmail">Email <span class="req">*</span></label>
+            <input class="input" id="regEmail" name="email" type="email" autocomplete="email">
+            <div class="field-error" data-error-for="email"></div>
+          </div>
+          <div class="field">
+            <label for="regRole">Role <span class="req">*</span></label>
+            <select class="select" id="regRole" name="role">
+              <option value="Staff">Staff – bookings, customers, floor plan</option>
+              <option value="Manager">Manager – staff access + tables &amp; reports</option>
+              <option value="Admin">Admin – full access incl. user accounts</option>
+            </select>
+            <div class="field-hint">Demo only: a real system would let an admin assign roles.</div>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="regPass">Password <span class="req">*</span></label>
+              <input class="input" id="regPass" name="password" type="password" autocomplete="new-password">
+              <div class="field-error" data-error-for="password"></div>
+            </div>
+            <div class="field">
+              <label for="regPass2">Confirm password <span class="req">*</span></label>
+              <input class="input" id="regPass2" name="confirm" type="password" autocomplete="new-password">
+              <div class="field-error" data-error-for="confirm"></div>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Create account</button>
+        </form>
+
+        <p class="auth-note">This login is a frontend simulation for learning and demos. It is <strong>not</strong> secure authentication.</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- ====================== MAIN APPLICATION ====================== -->
+  <div id="appShell" class="app" hidden>
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#/dashboard">
+        <img src="assets/images/logo.svg" alt="" width="38" height="38">
+        <span class="brand-text"><strong>TableBook</strong><small id="brandRestaurant"></small></span>
+      </a>
+      <nav class="nav" id="nav"></nav>
+      <div class="sidebar-foot" id="sidebarFoot"></div>
+    </aside>
+    <div class="scrim" data-action="nav-close"></div>
+
+    <div class="main">
+      <header class="topbar">
+        <button type="button" class="btn-icon hamburger" data-action="nav-toggle" data-icon="menu" data-size="22" aria-label="Open menu" aria-expanded="false"></button>
+        <div class="topbar-title">
+          <h1 id="pageTitle">Dashboard</h1>
+          <p id="pageSub"></p>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" class="btn btn-primary btn-sm hide-sm" data-action="bk-new"><span data-icon="plus" data-size="16"></span> New booking</button>
+          <button type="button" class="btn-icon" data-action="theme-toggle" data-theme-btn aria-label="Toggle dark mode"></button>
+          <div class="dd" id="notifDD">
+            <button type="button" class="btn-icon" data-action="notif-toggle" aria-label="Notifications" aria-haspopup="true" aria-expanded="false">
+              <span data-icon="bell" data-size="20"></span>
+              <span class="dot-badge" id="notifBadge" hidden>0</span>
+            </button>
+            <div class="dropdown-panel notif-panel" id="notifPanel" role="region" aria-label="Notifications"></div>
+          </div>
+          <div class="dd" id="userDD">
+            <button type="button" class="user-chip" data-action="user-toggle" aria-haspopup="true" aria-expanded="false" aria-label="Open profile menu">
+              <span id="userAvatar"></span>
+              <span class="user-meta hide-sm"><strong id="userName"></strong><small id="userRole"></small></span>
+              <span data-icon="chevron-down" data-size="16" class="hide-sm"></span>
+            </button>
+            <div class="dropdown-panel user-panel" id="userPanel"></div>
+          </div>
+        </div>
+      </header>
+
+      <main class="content" id="view" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <div id="modalRoot"></div>
+  <div id="toastRoot" class="toasts" aria-live="polite" aria-atomic="false"></div>
+  <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+
+  <!-- Scripts: plain scripts (no modules) so the app also works when index.html is opened directly from disk. -->
+  <script src="js/utils.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/availability.js"></script>
+  <script src="js/tables.js"></script>
+  <script src="js/floorplan.js"></script>
+  <script src="js/bookings.js"></script>
+  <script src="js/customers.js"></script>
+  <script src="js/calendar.js"></script>
+  <script src="js/waitlist.js"></script>
+  <script src="js/reports.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/users.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
